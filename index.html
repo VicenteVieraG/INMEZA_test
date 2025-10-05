@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+	<meta charset="utf-8" />
+	<title>Test Page</title>
+	<meta name="author" content="Vicente Javier Viera Guizar" />
+
+	<link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+	<main>
+		<dialog id="modal" closedby="any">
+			<button id="modalClose">X</button>
+			<img src="./assets/modal.png" alt="asesorContacto">
+		</dialog>
+		<div id="pannel-1">
+			<header>
+				<hgroup>
+					<h1>MUJERES INMEZA</h1>
+					<h2>TE INVITA A:</h2>
+				</hgroup>
+				<div>
+					<img
+						src="./assets/MujerEmpoderada.png"
+						alt="Mujer Empoderada"
+					/>
+				</div>
+			</header>
+			<section id="info">
+				<div id="brand">
+					<h1>INMEZA<sup>®</sup></h1>
+					<span>Cocinas industriales</span>
+				</div>
+				<div id="topic">
+					<h2>CÓMO ABRIR UN</h2>
+					<span>Restaurante</span>
+				</div>
+				<div id="date">
+					<span>28 DE JULIO</span>
+					<span>12:00PM / INSTALACIONES INMEZA</span>
+				</div>
+				<div id="address">
+					<p>
+						Calle Mariano Matamoros 613, Col, Lindavista <br/>
+						San Pedro Tlaquepaque, Jal. <br/>
+						Tel. (33) 3639 6518 / info@inmeza.com
+					</p>
+				</div>
+				<div id="sponsors">
+					<div id="MEmpoderadas">
+						<p>
+							MUJERES<br/>
+							EMPODERADAS<sub>A.C.</sub>
+						</p>
+					</div>
+					<div id="MEmpresarias">
+						<p>
+							Mujeres<br/>
+							Empresarias<br/>
+							<span>anaco Servytur Tlaquepaque</span>
+						</p>
+					</div>
+				</div>
+			</section>
+		</div>
+		<article>
+			<div>
+				<p>
+					Te invitamos a formar parte de de la primera experiencia <b>Mujeres Inmeza</b>.
+				</p>
+				<p>
+					A través de talleres impartidos por expertos de la industria, obtendrás las herramientas necesarias para convertir tu visión culinaria en una realidad exitosa. Tendrás la oportunidad de descubrir e interactuar con los equipos básicos que se requieren dentro de una cocina profesional.
+				</p>
+				<p>
+					Además, podrás establecer contactos con otros profesionales y emprendedoras de la industria culinaria.
+				</p>
+			</div>
+			<img src="./assets/Mujer2.png" alt="Mujer Empoderada"/>
+		</article>
+		<section id="schedule">
+			<img src="./assets/Croquis.png" alt="Croquis">
+			<div>
+				<h3>Agenda del 28 de julio:</h3>
+				<p>
+					12:00 PM a 1:00 PM / Registro<br/>
+					1:00 PM a 2:00 PM / Charla<br/>
+					2:00 PM a 3:00 PM / Masterclass<br/>
+					3:00 PM a 5:00 PM / Recorrido Inmeza<br/>
+					5:00 PM / Rifa
+				</p>
+				<strong>¡CUPO LIMITADO!</strong>
+				<button>INSCRÍBETE AQUÍ</button>
+			</div>
+		</section>
+		<footer>
+			<span>EVENTO PATROCINADO POR:</span>
+			<div>
+				<img src="./assets/Rhino.png" alt="RhinoLogo"/>
+				<img src="./assets/GPanzi.png" alt="GPANZILogo"/>
+				<img src="./assets/blendtec.png" alt="BlendtecLogo"/>
+				<img src="./assets/Unox.png" alt="UnoxLogo"/>
+				<img src="./assets/International.png" alt="InternationalLogo"/>
+			</div>
+		</footer>
+	</main>
+</body>
+</html>
+
+<script>
+	const modal = document.getElementById("modal");
+	const closeBtn = document.getElementById("modalClose");
+
+	closeBtn.addEventListener("click", () => modal.close());
+	setTimeout(() => {
+		modal.showModal();
+	}, 1000);
+
+	async function fetchData(){
+		const data = await (await fetch("https://www.inmeza.com/products/torrey-mit-0-9-microondas-0-9-pies.json")).json();
+		const { product } = data;
+
+		const title = product.title;
+		const sku = product.variants[0].sku;
+		const price = product.variants[0].price;
+		const image = product.image.src;
+
+		console.log(title, sku, price, image);
+	}
+
+	fetchData();
+</script>
